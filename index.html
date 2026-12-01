@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FoodieHub - Order delicious burgers, pizza, biryani, snacks, desserts and drinks online." />
+    <title>FoodieHub | Online Food Ordering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="logo">
+          <span class="logo-icon">🍕</span>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#about" class="nav-link">About Us</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="searchToggle" aria-label="Search food">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button class="icon-btn cart-btn" id="cartToggle" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.5 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search bar (hidden by default) -->
+      <div class="search-bar container" id="searchBar">
+        <input type="text" id="searchInput" placeholder="Search for burgers, pizza, biryani..." autocomplete="off" />
+        <button class="btn btn-primary btn-sm" id="searchBtn">Search</button>
+      </div>
+    </header>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#menu" class="mobile-link">Menu</a>
+      <a href="#about" class="mobile-link">About Us</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- ===== HOME / HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow">★ Rated 4.9 by 12,000+ foodies</p>
+          <h1>Hungry? <span>Delicious Food</span><br />Delivered Fast.</h1>
+          <p class="hero-sub">
+            Freshly made burgers, pizzas, biryani and more — cooked to order and
+            delivered hot to your doorstep in 30 minutes or less.
+          </p>
+          <div class="hero-btns">
+            <a href="#menu" class="btn btn-primary btn-lg">Order Now</a>
+            <a href="#categories" class="btn btn-outline btn-lg">Browse Categories</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>30 min</strong><span>Avg. delivery</span></div>
+            <div class="stat"><strong>50+</strong><span>Dishes on menu</span></div>
+            <div class="stat"><strong>4.9 ★</strong><span>Customer rating</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-plate">
+            <span class="hero-emoji">🍔</span>
+            <span class="float-chip chip-1">🍕 Pizza</span>
+            <span class="float-chip chip-2">🍛 Biryani</span>
+            <span class="float-chip chip-3">🥤 Drinks</span>
+            <span class="float-chip chip-4">🍰 Desserts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="section categories" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Our Categories</p>
+          <h2>What are you craving today?</h2>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== FOOD MENU ===== -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Food Menu</p>
+          <h2>Fresh, hot &amp; made to order</h2>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="burgers">🍔 Burgers</button>
+          <button class="filter-btn" data-filter="pizza">🍕 Pizza</button>
+          <button class="filter-btn" data-filter="indian">🍛 Indian Food</button>
+          <button class="filter-btn" data-filter="snacks">🍟 Snacks</button>
+          <button class="filter-btn" data-filter="desserts">🍰 Desserts</button>
+          <button class="filter-btn" data-filter="drinks">🥤 Drinks</button>
+        </div>
+
+        <p class="empty-msg" id="emptyMsg" hidden>No dishes match your search. Try something else!</p>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section about" id="about">
+      <div class="container about-inner">
+        <div class="about-visual">
+          <div class="about-card">
+            <span class="about-emoji">👨‍🍳</span>
+            <h3>100% Fresh Ingredients</h3>
+            <p>Sourced daily from local markets, prepared by award-winning chefs.</p>
+          </div>
+          <div class="about-card">
+            <span class="about-emoji">🛵</span>
+            <h3>Lightning Delivery</h3>
+            <p>Hot food at your door in 30 minutes — or your delivery is free.</p>
+          </div>
+          <div class="about-card">
+            <span class="about-emoji">💳</span>
+            <h3>Easy &amp; Secure</h3>
+            <p>Pay online or cash on delivery. Simple checkout, every time.</p>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="section-eyebrow">About Us</p>
+          <h2>Good food is the foundation of happiness</h2>
+          <p>
+            FoodieHub started in 2024 with one simple mission: make great food
+            easy to order. What began as a small college project idea has grown
+            into a full online kitchen serving hundreds of happy customers every day.
+          </p>
+          <p>
+            Every dish on our menu is freshly prepared after you order — no
+            pre-made meals, no shortcuts. From our signature Classic Burger to
+            slow-cooked Chicken Biryani, we obsess over flavor so you don't have to.
+          </p>
+          <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Contact Us</p>
+          <h2>We'd love to hear from you</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-icon">📍</span>
+            <h3>Visit Us</h3>
+            <p>42 Spice Street, Foodie Lane<br />Mumbai, Maharashtra 400001</p>
+          </div>
+          <div class="contact-card">
+            <span class="contact-icon">📞</span>
+            <h3>Call Us</h3>
+            <p><a href="tel:+919876543210">+91 98765 43210</a><br />Daily, 9 AM – 11 PM</p>
+          </div>
+          <div class="contact-card">
+            <span class="contact-icon">✉️</span>
+            <h3>Email Us</h3>
+            <p><a href="mailto:hello@foodiehub.example">hello@foodiehub.example</a><br />We reply within 24 hours</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-icon">🍕</span>
+            <span class="logo-text">Foodie<span>Hub</span></span>
+          </a>
+          <p>Fresh food, fast delivery, happy customers. Order your favorites today!</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#menu">Food Menu</a>
+          <a href="#categories">Categories</a>
+          <a href="#about">About Us</a>
+        </div>
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <a href="#menu">Burgers</a>
+          <a href="#menu">Pizza</a>
+          <a href="#menu">Indian Food</a>
+          <a href="#menu">Desserts</a>
+        </div>
+        <div class="footer-hours">
+          <h4>Opening Hours</h4>
+          <p>Mon – Fri: 9 AM – 11 PM</p>
+          <p>Sat – Sun: 10 AM – 12 AM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 FoodieHub. Built for a Web Essentials project. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart">
+      <div class="cart-head">
+        <h3>Your Cart <span id="cartHeadCount"></span></h3>
+        <button class="icon-btn" id="cartClose" aria-label="Close cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <span class="cart-empty-emoji">🛒</span>
+        <p>Your cart is empty</p>
+        <a href="#menu" class="btn btn-primary btn-sm" id="cartEmptyBtn">Browse Menu</a>
+      </div>
+      <div class="cart-foot" id="cartFoot">
+        <div class="cart-total-row">
+          <span>Delivery</span>
+          <span class="free">FREE</span>
+        </div>
+        <div class="cart-total-row grand">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </aside>
+
+    <!-- ===== CHECKOUT MODAL ===== -->
+    <div class="modal-overlay" id="checkoutOverlay">
+      <div class="modal" role="dialog" aria-label="Checkout">
+        <button class="icon-btn modal-close" id="checkoutClose" aria-label="Close checkout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+
+        <!-- Step 1: form -->
+        <div class="checkout-step" id="checkoutForm">
+          <h3>Checkout</h3>
+          <p class="modal-sub">Fill in your details to place a demo order.</p>
+          <form id="orderForm" novalidate>
+            <div class="form-group">
+              <label for="custName">Full Name</label>
+              <input type="text" id="custName" placeholder="e.g. Priya Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Phone Number</label>
+              <input type="tel" id="custPhone" placeholder="e.g. 98765 43210" required />
+            </div>
+            <div class="form-group">
+              <label for="custAddress">Delivery Address</label>
+              <textarea id="custAddress" rows="3" placeholder="House no, street, area, city" required></textarea>
+            </div>
+
+            <h4 class="summary-title">Order Summary</h4>
+            <div class="order-summary" id="orderSummary"></div>
+            <div class="cart-total-row grand summary-total">
+              <span>Total to Pay</span>
+              <span id="summaryTotal">₹0</span>
+            </div>
+
+            <p class="form-error" id="formError" hidden>Please fill in all fields correctly.</p>
+            <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+          </form>
+        </div>
+
+        <!-- Step 2: confirmation -->
+        <div class="checkout-step confirm-step" id="checkoutConfirm" hidden>
+          <div class="confirm-ring">✓</div>
+          <h3>Order Confirmed!</h3>
+          <p class="modal-sub">
+            Thanks, <strong id="confirmName">friend</strong>! Your food is being prepared.<br />
+            Demo order ID: <strong id="confirmId">#FH0000</strong>
+          </p>
+          <p class="confirm-note">This is a demo checkout — no real payment was taken.</p>
+          <button class="btn btn-primary btn-block" id="confirmDone">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
